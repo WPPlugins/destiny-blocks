@@ -1,0 +1,55 @@
+.db-table-edit .db-table-edit__grid {
+	margin-block: var(--db-table-inset);
+	overflow-x: auto;
+}
+
+.db-table-edit .db-table-edit__grid table {
+	display: table;
+	width: 100%;
+	table-layout: auto;
+}
+
+.db-table-edit .db-table-edit__grid :is(th, td) {
+	padding: 0;
+	min-width: 8rem;
+}
+
+.db-table-edit .db-table-edit__grid input[type="text"] {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	min-height: 44px;
+	padding: var(--db-table-space) var(--db-table-inset);
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-align: inherit;
+	color: inherit;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.db-table-edit .db-table-edit__grid input[type="text"]:focus {
+	outline: 3px solid currentColor;
+	outline-offset: -3px;
+}
+
+.db-table-edit .db-table-edit__grid input.is-linked {
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+.db-table-edit .db-table-edit__controls {
+	display: flex;
+	align-items: end;
+	flex-wrap: wrap;
+	gap: .5rem;
+	margin-block-start: .625rem;
+}
+
+.db-table-edit__controls > .components-base-control:first-child {
+	flex: 1 1 18rem;
+	min-width: 0;
+}

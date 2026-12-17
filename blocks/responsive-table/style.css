@@ -1,0 +1,100 @@
+/* A real table on wide screens and native disclosures when the block runs out of space. */
+.db-table {
+	--db-table-space: clamp(.55em, var(--wp--preset--spacing--30, .85em), 1.15em);
+	--db-table-inset: clamp(.7em, var(--wp--preset--spacing--40, 1em), 1.3em);
+	container: db-comparison / inline-size;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+.db-table__wide { overflow-x: auto; overscroll-behavior-inline: contain; }
+.db-table__cards { display: none; }
+.db-table table {
+	width: 100%;
+	border-collapse: collapse;
+	font: inherit;
+	color: inherit;
+	margin: 0;
+}
+.db-table caption, .db-table__caption { font-weight: 700; text-align: start; padding-block-end: var(--db-table-inset); }
+.db-table :is(td, th) {
+	text-align: start;
+	padding: var(--db-table-space) var(--db-table-inset);
+	border-block-end: 1px solid currentColor;
+	min-width: 5ch;
+}
+/* An unset header follows the block or its parent, including dark and nested colour schemes. */
+.db-table th { font-weight: bolder; }
+.db-table thead th {
+	background-color: var(--db-head-background, transparent);
+	color: var(--db-head-color, inherit);
+	border-block-end-width: 2px;
+}
+.db-table tbody th, .db-table__cards summary {
+	background-color: var(--db-row-background, var(--db-row-stripe, transparent));
+	color: var(--db-row-color, var(--db-row-ink, inherit));
+}
+.db-table a { text-decoration: underline; text-underline-offset: .15em; }
+.db-table th a { color: inherit; }
+.db-table a:hover { text-decoration-thickness: .14em; }
+.db-table :is(a, summary, .db-table__wide):focus-visible {
+	outline: 3px solid CanvasText; outline-offset: 3px; box-shadow: 0 0 0 7px Canvas;
+}
+.db-table__cards details {
+	margin: 0;
+	padding: 0;
+	border: 1px solid;
+}
+.db-table__cards details + details { margin-block-start: var(--db-table-space); }
+.db-table__cards summary {
+	box-sizing: border-box;
+	cursor: pointer;
+	display: flex;
+	padding: var(--db-table-space) var(--db-table-inset);
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--db-table-inset);
+	font-weight: 700;
+	min-height: 48px;
+	list-style: none;
+}
+.db-table__cards summary::-webkit-details-marker { display: none; }
+.db-table__cards summary::after {
+	content: "";
+	width: 1em;
+	height: 1em;
+	flex: none;
+	background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.db-table__cards details[open] summary::after { background-size: 100% 2px, 0 0; }
+.db-table__cards summary:hover { text-decoration: underline; text-underline-offset: .15em; }
+.db-table__cards dl {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+	margin: 0;
+}
+.db-table__cards :is(dt,dd) { margin: 0; padding: var(--db-table-space) var(--db-table-inset); border-block-start: 1px solid; }
+.db-table__cards dt { font-weight: 650; }
+.db-table__cards dd { text-align: end; }
+@container db-comparison (max-width: 480px) {
+	.db-table--480 > .db-table__wide { display: none; }
+	.db-table--480 > .db-table__cards { display: block; }
+}
+@container db-comparison (max-width: 640px) {
+	.db-table--640 > .db-table__wide { display: none; }
+	.db-table--640 > .db-table__cards { display: block; }
+}
+@container db-comparison (max-width: 768px) {
+	.db-table--768 > .db-table__wide { display: none; }
+	.db-table--768 > .db-table__cards { display: block; }
+}
+@container db-comparison (max-width: 960px) {
+	.db-table--960 > .db-table__wide { display: none; }
+	.db-table--960 > .db-table__cards { display: block; }
+}
+@media (forced-colors: active) {
+	.db-table summary::after { content: "+"; background: none; line-height: 1; }
+	.db-table details[open] summary::after { content: "−"; }
+	.db-table :focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+}

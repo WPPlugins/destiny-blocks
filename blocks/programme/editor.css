@@ -1,0 +1,86 @@
+/* Keep editor controls legible inside themes with expressive type and colours. */
+.destiny-programme-edit__canvas {
+	container-type: inline-size;
+	background: #fff;
+	color: #1e1e1e;
+	font: 14px/1.5 system-ui, sans-serif;
+	letter-spacing: normal;
+	text-transform: none;
+	padding: 1rem;
+	border: 1px solid #757575;
+	border-radius: 4px;
+}
+
+.destiny-programme-edit .destiny-programme-edit__list {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1rem;
+}
+
+.destiny-programme-edit .destiny-programme-edit__row {
+	margin: 0;
+	padding: .75rem 0;
+	border-block-end: 1px solid #bcbcbc;
+}
+
+.destiny-programme-edit__row fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+
+.destiny-programme-edit__row legend {
+	font-weight: 600;
+	margin-bottom: .5rem;
+	padding: 0;
+}
+
+.destiny-programme-edit__fields {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: .75rem;
+	align-items: end;
+}
+
+.destiny-programme-edit__fields > * {
+	min-width: 0;
+}
+
+.destiny-programme-edit__actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .5rem;
+	margin-block-start: .5rem;
+}
+
+.destiny-programme-edit .components-button {
+	min-height: 40px;
+	height: auto;
+	white-space: normal;
+}
+
+.destiny-programme-edit .components-button[aria-disabled="true"] {
+	color: #646970;
+	cursor: default;
+}
+
+.destiny-programme-edit .components-button:focus-visible,
+.destiny-programme-edit input:focus-visible {
+	outline: 2px solid #1e1e1e;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px white;
+}
+
+@container (min-width: 25rem) {
+	.destiny-programme-edit__fields {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@container (min-width: 46rem) {
+	.destiny-programme-edit__fields {
+		grid-template-columns: 1fr 1.65fr 1fr 1.25fr;
+	}
+}

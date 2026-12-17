@@ -1,0 +1,26 @@
+/* The example list stays inside the block so the next editor block remains selectable. */
+.db-search.dbs-editor .dbs-panel,
+.db-search.dbs-editor .dbs-options {
+	position: static;
+	inset: auto;
+	z-index: auto;
+}
+.db-search.dbs-editor .dbs-panel { margin-block-start: var(--dbs-results-offset, .5em); }
+.db-search.dbs-editor .dbs-image { display: grid; place-items: center; flex-shrink: 0; background: var(--dbs-image-background, color-mix(in srgb, currentColor 8%, transparent)); }
+.db-search.dbs-editor .dbs-options { margin-block-start: .25em; }
+.db-search.dbs-editor .dbs-category:has(.dbs-options) { align-self: flex-start; }
+.db-search.dbs-editor .dbs-category:has(.dbs-options) ~ * { align-self: flex-start; }
+.db-search.dbs-editor .dbs-form { pointer-events: none; }
+.db-search.dbs-editor .dbs-panel { pointer-events: none; }
+.db-search.dbs-editor .dbs-editor__note {
+	display: block;
+	margin-block-start: 1em;
+	font: inherit;
+	font-size: .875em;
+}
+.dbs-editor-controls fieldset { margin: 0 0 1em; padding: 0; border: 0; }
+.dbs-editor-controls legend { font-weight: 600; margin-bottom: .75em; padding: 0; }
+.dbs-editor-controls fieldset > .components-base-control { margin-bottom: .625em; }
+@media (prefers-reduced-motion: reduce) {
+	.db-search.dbs-editor .dbs-spinner { animation: none; }
+}

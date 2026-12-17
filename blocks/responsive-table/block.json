@@ -1,0 +1,139 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"category": "destiny-blocks",
+	"textdomain": "destiny-blocks",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalLetterSpacing": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"editorStyle": "file:./editor.css",
+	"render": "file:./render.php",
+	"name": "destiny-blocks/responsive-table",
+	"title": "Responsive Table",
+	"description": "Compare rows in a table and turn rows or columns into labelled disclosures in narrow layouts.",
+	"icon": "editor-table",
+	"keywords": [
+		"comparison",
+		"accordion",
+		"destiny"
+	],
+	"attributes": {
+		"headers": {
+			"type": "array",
+			"default": []
+		},
+		"rows": {
+			"type": "array",
+			"default": []
+		},
+		"links": {
+			"type": "object",
+			"default": {}
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"mobile": {
+			"type": "string",
+			"default": "rows",
+			"enum": [
+				"rows",
+				"columns",
+				"scroll"
+			]
+		},
+		"breakpoint": {
+			"type": "string",
+			"default": "640",
+			"enum": [
+				"480",
+				"640",
+				"768",
+				"960"
+			]
+		},
+		"firstOpen": {
+			"type": "boolean",
+			"default": false
+		},
+		"headBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"headColor": {
+			"type": "string",
+			"default": ""
+		},
+		"rowBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"rowColor": {
+			"type": "string",
+			"default": ""
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"headers": [
+				"Pass",
+				"Days",
+				"Nights"
+			],
+			"rows": [
+				[
+					"Day",
+					"1",
+					"0"
+				],
+				[
+					"Weekend",
+					"3",
+					"0"
+				],
+				[
+					"Camping",
+					"3",
+					"3"
+				]
+			]
+		}
+	}
+}

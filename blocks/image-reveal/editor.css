@@ -1,0 +1,115 @@
+/* Keep the image and editing tools available without hover in the editor. */
+.destiny-reveal-edit .destiny-reveal-edit__list {
+	container-type: inline-size;
+	list-style: none;
+	margin: 0 0 1rem;
+	padding: 0;
+}
+
+.destiny-reveal-edit .destiny-reveal-edit__row {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--40,1rem);
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 1rem 0;
+}
+
+.destiny-reveal-edit__list[data-dividers="true"] > .destiny-reveal-edit__row + .destiny-reveal-edit__row {
+	border-block-start: 1px solid currentColor;
+}
+
+.destiny-reveal-edit .db-action {
+	pointer-events: none;
+}
+
+.destiny-reveal-edit__copy {
+	flex: 1 1 12rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.destiny-reveal-edit__name {
+	font-size: min(1em, max(10cqi, 1.25rem));
+	line-height: 1.2;
+}
+
+.destiny-reveal-edit__meta {
+	margin-block-start: .25em;
+	font-family: var(--db-text-font,inherit);
+	font-size: var(--db-meta-size,clamp(.875rem,.95em,1.2rem));
+	line-height: 1.5;
+	font-weight: 700;
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+.destiny-reveal-edit .destiny-reveal-edit__buttons,
+.destiny-reveal-edit .destiny-reveal-edit__options,
+.destiny-reveal-edit .components-button.destiny-reveal-edit__image,
+.destiny-reveal-edit > .components-button.is-secondary {
+	background: #fff;
+	color: #1e1e1e;
+	font: 14px/1.5 system-ui, sans-serif;
+	letter-spacing: normal;
+	text-transform: none;
+	border-radius: 4px;
+}
+
+.destiny-reveal-edit .components-button.destiny-reveal-edit__image,
+.destiny-reveal-edit__row > img {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 5.5rem;
+	min-height: 4rem;
+	height: auto;
+	white-space: normal;
+	border: 1px solid #757575;
+	padding: 0;
+}
+
+.destiny-reveal-edit .destiny-reveal-edit__image img,
+.destiny-reveal-edit__row > img {
+	width: 5.5rem;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 3px;
+}
+
+.destiny-reveal-edit .destiny-reveal-edit__image span {
+	padding: .25rem;
+}
+
+.destiny-reveal-edit__buttons {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	row-gap: .5rem;
+}
+
+.destiny-reveal-edit__options {
+	flex-basis: 100%;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	border: 1px solid #757575;
+	padding: 1rem;
+}
+
+.destiny-reveal-edit .rich-text:focus {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.destiny-reveal-edit .components-button:focus-visible {
+	outline: 2px solid #1e1e1e;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px white;
+}
+
+.destiny-reveal-edit__buttons .components-button[aria-disabled="true"] {
+	cursor: default;
+	color: #666;
+}

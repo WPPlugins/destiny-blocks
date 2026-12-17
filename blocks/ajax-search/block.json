@@ -1,0 +1,251 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "1.0.0",
+	"category": "destiny-blocks",
+	"textdomain": "destiny-blocks",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"color": {
+			"background": true,
+			"text": true,
+			"link": true,
+			"gradients": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalLetterSpacing": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"editorStyle": "file:./editor.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js",
+	"name": "destiny-blocks/ajax-search",
+	"title": "Ajax Search",
+	"description": "Search published content as you type. Add taxonomy filters, suggestions, popular searches and WooCommerce product details.",
+	"icon": "search",
+	"keywords": [
+		"live search",
+		"products",
+		"destiny"
+	],
+	"attributes": {
+		"postTypes": {
+			"type": "array",
+			"default": [
+				"post",
+				"page"
+			]
+		},
+		"limit": {
+			"type": "integer",
+			"default": 5
+		},
+		"excerptLength": {
+			"type": "integer",
+			"default": 80
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "relevance",
+			"enum": [
+				"relevance",
+				"title",
+				"date",
+				"modified",
+				"menu_order",
+				"ID"
+			]
+		},
+		"order": {
+			"type": "string",
+			"default": "DESC",
+			"enum": [
+				"DESC",
+				"ASC"
+			]
+		},
+		"taxOrderBy": {
+			"type": "string",
+			"default": "name",
+			"enum": [
+				"name",
+				"count",
+				"term_order"
+			]
+		},
+		"taxOrder": {
+			"type": "string",
+			"default": "ASC",
+			"enum": [
+				"ASC",
+				"DESC"
+			]
+		},
+		"buttonType": {
+			"type": "string",
+			"default": "icon",
+			"enum": [
+				"icon",
+				"text",
+				"none"
+			]
+		},
+		"scrollToTop": {
+			"type": "string",
+			"default": "never",
+			"enum": [
+				"never",
+				"mobile",
+				"tablet",
+				"always"
+			]
+		},
+		"taxonomy": {
+			"type": "string",
+			"default": "category"
+		},
+		"allLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"skuPrefix": {
+			"type": "string",
+			"default": ""
+		},
+		"countLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"allLabelResults": {
+			"type": "string",
+			"default": ""
+		},
+		"noResults": {
+			"type": "string",
+			"default": ""
+		},
+		"placeholder": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"redirectUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"suggestionLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"popularHeading": {
+			"type": "string",
+			"default": ""
+		},
+		"ignoreSticky": {
+			"type": "boolean",
+			"default": true
+		},
+		"includeTaxonomy": {
+			"type": "boolean",
+			"default": false
+		},
+		"hideEmpty": {
+			"type": "boolean",
+			"default": false
+		},
+		"showTaxCount": {
+			"type": "boolean",
+			"default": false
+		},
+		"sku": {
+			"type": "boolean",
+			"default": false
+		},
+		"skuAndText": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSku": {
+			"type": "boolean",
+			"default": false
+		},
+		"showPrices": {
+			"type": "boolean",
+			"default": false
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": false
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": false
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"showAll": {
+			"type": "boolean",
+			"default": false
+		},
+		"inlineSuggestions": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSuggestionBar": {
+			"type": "boolean",
+			"default": false
+		},
+		"popular": {
+			"type": "boolean",
+			"default": false
+		},
+		"showDummyResults": {
+			"type": "boolean",
+			"default": false
+		},
+		"design": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"example": {
+		"attributes": {
+			"showDummyResults": true,
+			"showCount": true,
+			"showImage": true,
+			"showAll": true
+		}
+	}
+}

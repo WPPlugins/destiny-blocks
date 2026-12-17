@@ -1,0 +1,54 @@
+.db-schedule {
+	container-type:inline-size;
+	overflow-wrap:anywhere;
+	--db-schedule-gap:var(--wp--style--block-gap,var(--wp--preset--spacing--50,1.5em));
+}
+.db-schedule [hidden] { display:none !important; }
+.db-schedule .db-filters {
+	display:flex;
+	flex-wrap:wrap;
+	gap:var(--wp--preset--spacing--20,.625em);
+	margin-block-end:var(--db-schedule-gap);
+}
+/* Let the theme's WordPress button element style win over browser defaults. */
+:where(.db-schedule .db-filters button) { font:inherit; }
+.db-schedule .db-filters button {
+	box-sizing:border-box;
+	min-height:44px;
+	max-width:100%;
+	white-space:normal;
+	overflow-wrap:anywhere;
+	cursor:pointer;
+}
+.db-schedule .db-filters button:is(:hover,[aria-pressed="true"]) { text-decoration:underline; text-underline-offset:.2em; }
+.db-schedule .db-filters button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px currentColor; }
+.db-schedule .db-filters button:focus-visible {
+	outline:3px solid CanvasText;
+	outline-offset:3px;
+	box-shadow:0 0 0 7px Canvas;
+}
+.db-schedule .db-days {
+	display:grid;
+	grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));
+	gap:var(--db-schedule-gap);
+}
+.db-schedule .db-day-title { padding:.45em .7em; margin:0; font-size:1.55em; border-block:2px solid; }
+.db-schedule .db-days ul { margin:0; padding:0; list-style:none; }
+.db-schedule .db-days li {
+	display:flex;
+	flex-wrap:wrap;
+	justify-content:space-between;
+	align-items:center;
+	gap:.45em 1em;
+	margin:0;
+	border-block-end:1px solid currentColor;
+	padding-block:var(--wp--preset--spacing--40,1.25em);
+}
+.db-schedule .db-event { width:100%; font-size:1.4em; line-height:1.2; }
+:where(.db-schedule .db-event a) { text-decoration:underline; text-underline-offset:.14em; }
+.db-schedule.has-text-color:not(.has-link-color) .db-event a { color:inherit; }
+.db-schedule .db-event a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.db-schedule .db-when { font-variant-numeric:tabular-nums; font-weight:bold; }
+@container (min-width:42rem) {
+	.db-one .db-days li { display:grid; grid-template-columns:2fr 1fr 1fr; }
+}

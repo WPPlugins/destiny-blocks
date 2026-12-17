@@ -1,0 +1,94 @@
+/* The unenhanced layout always shows the image, including on touch and in small columns. */
+.db-reveal { container-type:inline-size; --db-list-gap:var(--wp--preset--spacing--30,.85rem); }
+.db-reveal .db-list { list-style:none; margin:0; padding:0; }
+.db-reveal .db-row { margin:0; list-style:none; padding:0; }
+.db-reveal .db-row details { margin:0; border:0; padding:0; background:none; color:inherit; }
+.db-lines .db-row { border-block-start:2px solid currentColor; }
+.db-lines .db-row:last-child { border-block-end:2px solid currentColor; }
+.db-reveal .db-entry {
+	display:grid; position:relative; gap:.3rem var(--db-list-gap);
+	grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+	grid-template-areas:"photo name mark" "photo info mark";
+	padding:var(--wp--preset--spacing--40,1.15rem) .15rem; list-style:none; color:inherit; text-decoration:none; overflow-wrap:anywhere;
+}
+.db-reveal .db-entry:not(:has(.db-portrait)) { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"name mark" "info mark"; }
+.db-reveal .db-entry::-webkit-details-marker { display:none; }
+.db-reveal .db-entry:is(a,summary) { cursor:pointer; }
+.db-reveal .db-entry:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.db-reveal .db-entry:is(a,summary):is(:focus-visible,:hover) .db-name { text-decoration:underline; text-decoration-thickness:.052em; text-underline-offset:.09em; }
+.db-reveal .db-meta,.db-reveal .db-bio {
+	font-family:var(--db-text-font,inherit);
+	font-weight:500; text-transform:none; letter-spacing:normal; line-height:1.5;
+}
+.db-reveal .db-name { grid-area:name; font-size:min(1em,8cqi); line-height:inherit; }
+.db-reveal .db-meta { grid-area:info; font-weight:700; font-size:var(--db-meta-size,clamp(.875rem,.95em,1.2rem)); }
+.db-reveal .db-mark { grid-area:mark; width:clamp(1.35rem,3.8cqi,3.1rem); height:auto; transition:transform var(--db-speed); }
+.db-reveal details[open] .db-mark { transform:rotate(45deg); }
+.db-reveal .db-bio { max-width:42rem; padding:.25rem .25rem 1.65rem; font-size:min(1em,1.125rem); }
+.db-reveal .db-bio p { margin:0; }
+.db-reveal .db-bio a { display:inline-block; padding:.65rem 0; color:inherit; text-decoration:underline; }
+.db-reveal .db-portrait { grid-area:photo; display:block; object-fit:cover; width:clamp(3.2rem,18cqi,7rem); height:auto; aspect-ratio:1; }
+/* An optional direct link stays outside the disclosure, with its own tab stop. */
+.db-reveal .db-row--action {
+	display:grid;
+	grid-template-columns:minmax(0,1fr) fit-content(26%);
+	column-gap:var(--wp--preset--spacing--40,1.25rem);
+}
+.db-reveal .db-row--action > details { min-width:0; }
+.db-reveal .db-action-wrap {
+	align-self:start; min-width:0;
+	display:flex; align-items:center;
+	min-height:calc(1lh + 2 * var(--wp--preset--spacing--40,1.15rem));
+}
+:where(.wp-block-destiny-blocks-image-reveal) .db-action {
+	display:inline-flex; align-items:center; justify-content:center;
+	box-sizing:border-box; max-width:100%; min-height:44px;
+	white-space:normal; overflow-wrap:anywhere; text-align:center;
+}
+.db-reveal .db-row--action:has(> details:not([open])) .db-action-wrap { align-self:center; min-height:0; }
+.db-reveal .db-action-wrap:has(:focus-visible) { z-index:4; }
+.db-reveal .db-action:focus-visible { outline:3px solid CanvasText; outline-offset:3px; box-shadow:0 0 0 7px Canvas; }
+@container (max-width:49.99rem) {
+	.db-reveal .db-row--action { grid-template-columns:minmax(0,1fr); }
+	.db-reveal .db-action-wrap { min-height:0; padding:0 .15rem var(--wp--preset--spacing--40,1.15rem); }
+	.db-reveal:not(.db-stacked) .db-row--action:has(.db-portrait) .db-action-wrap {
+		margin-inline-start:calc(clamp(3.2rem,18cqi,7rem) + var(--db-list-gap));
+	}
+}
+@media (hover:none), (pointer:coarse) {
+	.db-reveal .db-action-wrap { align-self:center; }
+}
+@container (max-width:49.99rem) {
+	.db-stacked .db-entry { grid-template-areas:"photo photo" "name mark" "info mark"; grid-template-columns:1fr auto; }
+	.db-stacked .db-portrait { width:100%; aspect-ratio:16/9; margin-block-end:.6rem; }
+}
+@media (hover:hover) and (pointer:fine) {
+	@container (min-width:50rem) {
+		.db-reveal .db-list { --db-floating-preview:1; }
+		.db-reveal .db-entry:is(a,summary,.db-entry--preview):has(.db-portrait) {
+			grid-template-columns:minmax(0,1fr) min(26%,calc(var(--db-size) * 1.25)) 22% auto;
+			grid-template-areas:"name photo info mark"; padding:1.35rem .25rem;
+		}
+		.db-reveal .db-action-wrap { min-height:calc(1lh + 2.7rem); }
+		.db-reveal .db-entry:is(a,summary,.db-entry--preview) .db-name { font-size:1em; }
+		.db-reveal .db-entry:is(a,summary,.db-entry--preview) .db-meta { text-align:end; }
+		.db-reveal .db-entry:is(a,summary,.db-entry--preview) .db-portrait {
+			position:absolute; inset:auto; align-self:center; justify-self:center;
+			width:min(81%,var(--db-size)); opacity:0; pointer-events:none; z-index:2;
+			border:3px solid currentColor; transform:scale(.88) rotate(0);
+			transition:transform var(--db-speed) ease, opacity var(--db-speed) ease;
+		}
+		.db-reveal .db-entry:is(a,summary,.db-entry--preview):is(:hover,:focus-visible):not([data-dismissed]) .db-portrait {
+			opacity:1; transform:scale(1) rotate(var(--db-tilt)); pointer-events:auto; z-index:3;
+		}
+		/* Keep a parked mouse from competing with keyboard navigation. */
+		.db-reveal .db-list:has(.db-entry:focus-visible) :is(a,.db-entry--preview,details:not([open]) > summary).db-entry:not(:focus-visible):hover .db-portrait {
+			opacity:0; pointer-events:none; transition:none;
+		}
+		.db-reveal .db-row:has(:focus-visible) .db-entry { z-index:4; }
+		.db-reveal details[open] summary.db-entry .db-portrait { opacity:1; position:static; width:min(80%,8rem); transform:none; pointer-events:auto; }
+	}
+}
+@media (prefers-reduced-motion:reduce) {
+	.db-reveal .db-entry .db-portrait,.db-reveal .db-mark { transition:none !important; transform:none !important; }
+}

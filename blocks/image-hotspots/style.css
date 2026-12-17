@@ -1,0 +1,100 @@
+/* Marker coordinates are measured from the displayed image, including on narrow screens. */
+.db-hotspots {
+	container-type:inline-size;
+	overflow-wrap:anywhere;
+	--db-key-gap:clamp(.5rem,var(--wp--preset--spacing--30,.85em),1.25rem);
+}
+.db-hotspots__layout { display:grid; gap:var(--wp--style--block-gap,var(--wp--preset--spacing--50,2em)); align-items:start; }
+@container (min-width:55rem) {
+	.db-hotspots:not(.db-hotspots--below) .db-hotspots__layout:has(> .db-hotspots__image + .db-hotspots__key) {
+		grid-template-columns:minmax(0,1.9fr) minmax(17rem,1fr);
+	}
+}
+.db-hotspots__image { position:relative; isolation:isolate; min-width:0; container-type:inline-size; }
+.db-hotspots .db-hotspots__image img { display:block; width:100%; max-width:100%; height:auto; margin:0; }
+.db-hotspots .db-hotspots__position {
+	--db-size:min(var(--db-marker-size,44px),max(30px,8cqi));
+	--db-edge:calc(var(--db-size)/2 + 3px);
+	width:var(--db-size); height:var(--db-size);
+	position:absolute;
+	left:clamp(var(--db-edge),var(--db-x),100% - var(--db-edge));
+	top:clamp(var(--db-edge),var(--db-y),100% - var(--db-edge));
+	transform:translate(-50%,-50%); pointer-events:none;
+}
+.db-hotspots__position:focus-within,.db-hotspots__position:hover { z-index:2; }
+.db-hotspots .db-hotspots__pin, .db-hotspots .db-hotspots__number {
+	--db-pin-fill:var(--db-marker-color,var(--wp--preset--color--contrast,CanvasText));
+	--db-pin-text:var(--db-marker-text,var(--wp--preset--color--base,Canvas));
+	display:inline-grid; place-items:center; box-sizing:border-box; width:100%; height:100%;
+	margin:0; padding:0; color:var(--db-pin-text); background:var(--db-pin-fill);
+	border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 1px #111,0 2px 6px #0005;
+	font:inherit; font-weight:700; font-size:clamp(.875rem,min(1em,3cqi),1.0625rem); line-height:1;
+	letter-spacing:normal; font-variant-numeric:tabular-nums;
+}
+.db-hotspots button.db-hotspots__pin { pointer-events:auto; cursor:pointer; appearance:none; }
+.db-hotspots .db-hotspots__pin[hidden],.db-hotspots button.db-hotspots__pin:not([hidden]) + span { display:none; }
+.db-hotspots .db-hotspots__pin:is([aria-expanded=true],[aria-pressed=true],:hover),
+.db-hotspots :is(details[open],.db-hotspots__label[aria-pressed=true]) .db-hotspots__number {
+	background:var(--db-pin-text); color:var(--db-pin-fill);
+	box-shadow:0 0 0 3px #111,0 0 0 5px white;
+}
+.db-hotspots .db-hotspots__key { min-width:0; list-style:none; padding:0; margin:0; }
+.db-hotspots .db-hotspots__key li { list-style:none; padding:0; margin:0; border-top:2px solid currentColor; }
+.db-hotspots .db-hotspots__key li:last-child { border-bottom:2px solid currentColor; }
+.db-hotspots .db-hotspots__key details { background:none; color:inherit; border:0; padding:0; margin:0; }
+.db-hotspots .db-hotspots__key summary, .db-hotspots .db-hotspots__label {
+	display:flex; align-items:center; gap:var(--db-key-gap); padding:var(--db-key-gap) .25rem;
+	list-style:none; min-height:44px; margin:0;
+}
+.db-hotspots .db-hotspots__key summary { cursor:pointer; }
+.db-hotspots .db-hotspots__key summary::-webkit-details-marker { display:none; }
+.db-hotspots .db-hotspots__key summary:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+.db-hotspots .db-hotspots__key summary::after {
+	content:""; flex:none; width:.5em; height:.5em; border-inline-end:.14em solid; border-bottom:.14em solid;
+	margin-inline-start:auto; margin-inline-end:.4rem; transform:translateY(-.1em) rotate(45deg);
+}
+.db-hotspots .db-hotspots__key details[open] summary::after { transform:translateY(.1em) rotate(225deg); }
+.db-hotspots .db-hotspots__number {
+	width:2rem; height:2rem; flex:none; font-size:clamp(.875rem,.9em,1rem); border:0; box-shadow:none;
+}
+.db-hotspots .db-hotspots__key p { margin:0; padding:.25rem .25rem var(--db-key-gap); padding-inline-start:calc(2.25rem + var(--db-key-gap)); white-space:pre-line; }
+.db-hotspots .db-hotspots__notice {
+	position:absolute; overflow:hidden; clip-path:inset(50%); width:1px; height:1px; white-space:nowrap;
+}
+.db-hotspots :is(button.db-hotspots__pin,.db-hotspots__key summary):focus-visible {
+	outline:3px solid #111; outline-offset:3px; box-shadow:0 0 0 7px white;
+}
+@media (forced-colors:active) {
+	.db-hotspots .db-hotspots__pin,.db-hotspots .db-hotspots__number { border:2px solid ButtonText; }
+	.db-hotspots .db-hotspots__pin[aria-expanded=true] { border:4px solid Highlight; }
+	.db-hotspots :is(button.db-hotspots__pin,.db-hotspots__key summary):focus-visible { outline-color:Highlight; }
+}
+/* Keep the key available as a fallback until the image and controls are ready. */
+.db-hotspots .db-hotspots__key[hidden],.db-hotspots .db-hotspots__tip[hidden] { display:none !important; }
+.db-hotspots[data-display="tooltips"] .db-hotspots__layout:has(> .db-hotspots__key[hidden]) { grid-template-columns:minmax(0,1fr); }
+.db-hotspots .db-hotspots__image:has(.db-hotspots__tip:not([hidden])),
+.db-hotspots .db-hotspots__position:has(.db-hotspots__tip:not([hidden])) { z-index:4; }
+.db-hotspots__tip {
+	--db-center:clamp(var(--db-edge),var(--db-x,50cqi),100cqi - var(--db-edge));
+	--db-width:min(19rem,100cqi - .75rem);
+	--db-tip-left:clamp(.375rem - var(--db-center),var(--db-width) / -2,100cqi - var(--db-center) - var(--db-width) - .375rem);
+	--db-tip-bg:var(--db-tip-background,var(--wp--preset--color--base,Canvas));
+	position:absolute; top:calc(100% + .625rem); left:calc(50% + var(--db-tip-left));
+	width:var(--db-width); box-sizing:border-box; pointer-events:auto;
+	padding:var(--db-key-gap); line-height:1.45; white-space:normal;
+	background:var(--db-tip-bg); color:var(--db-tip-color,var(--wp--preset--color--contrast,CanvasText));
+	border:1px solid; border-radius:.6em; box-shadow:0 .25em 1em rgb(0 0 0 / 18%);
+}
+.db-hotspots .db-hotspots__tip p { margin:.35em 0 0; color:inherit; font:inherit; white-space:pre-line; }
+.db-hotspots__tip--above { top:auto; bottom:calc(100% + .625rem); }
+.db-hotspots__tip::before {
+	content:""; position:absolute; width:.75rem; height:.75rem; background:var(--db-tip-bg);
+	left:clamp(.75rem,calc(-1 * var(--db-tip-left) - .45rem),100% - 1.5rem); top:-.45rem;
+	border-top:1px solid; border-left:1px solid; transform:rotate(45deg);
+}
+.db-hotspots__tip--above::before { top:auto; bottom:-.45rem; transform:rotate(225deg); }
+/* Cover the gap so a pointer can cross from the marker to the tooltip. */
+.db-hotspots__tip::after { content:""; position:absolute; inset:auto 0 100%; height:.75rem; }
+.db-hotspots__tip--above::after { inset:100% 0 auto; }
+.db-hotspots-edit .db-hotspots__tip { pointer-events:none; }
+

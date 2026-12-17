@@ -1,0 +1,27 @@
+.db-hotspots-edit .db-hotspots-edit__canvas {
+	position:absolute; inset:0; width:100%; height:100%; padding:0; margin:0;
+	background:transparent; border:0; cursor:crosshair;
+}
+.db-hotspots-edit .db-hotspots-edit__canvas:focus-visible {
+	outline:3px solid #fff; outline-offset:-6px; box-shadow:inset 0 0 0 9px #111;
+}
+/* Let the key in the editor inherit the same type and colours as the published block. */
+.db-hotspots-edit button.db-hotspots__label {
+	width:100%; text-align:start; font:inherit; letter-spacing:inherit; text-transform:inherit;
+	color:inherit; background:none; border:0; border-radius:0; cursor:pointer;
+}
+.db-hotspots-edit button.db-hotspots__label:hover strong { text-decoration:underline; }
+.db-hotspots-edit button.db-hotspots__label:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+/* Isolate the WordPress editing controls from visitor-facing type and colours. */
+.db-hotspots-edit .db-hotspots-edit__panel {
+	display:grid; gap:1rem; margin-block-start:var(--db-key-gap); padding:1rem;
+	background:#fff; color:#1e1e1e; border:1px solid #757575;
+	font:14px/1.5 system-ui,sans-serif; text-transform:none; letter-spacing:normal;
+}
+.db-hotspots-edit .db-hotspots-edit__panel p { margin:0; }
+.db-hotspots-edit .db-hotspots-edit__actions { display:flex; flex-wrap:wrap; gap:.625rem; }
+.db-hotspots-edit .db-hotspots-edit__fields {
+	display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));
+	align-items:start; gap:1rem;
+}
+.db-hotspots-edit .db-hotspots-edit__fields > button { grid-column:1/-1; justify-self:start; }
