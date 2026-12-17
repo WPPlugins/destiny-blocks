@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Destiny Blocks
  * Description: Add live search, image reveals, filterable lists, image hotspots and responsive tables to the block editor.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: Digital Destiny

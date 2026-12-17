@@ -43,7 +43,7 @@
 .db-hotspots .db-hotspots__key li:last-child { border-bottom:2px solid currentColor; }
 .db-hotspots .db-hotspots__key details { background:none; color:inherit; border:0; padding:0; margin:0; }
 .db-hotspots .db-hotspots__key summary, .db-hotspots .db-hotspots__label {
-	display:flex; align-items:center; gap:var(--db-key-gap); padding:var(--db-key-gap) .25rem;
+	display:flex; align-items:center; gap:var(--db-key-gap); padding:var(--db-key-gap) .5rem;
 	list-style:none; min-height:44px; margin:0;
 }
 .db-hotspots .db-hotspots__key summary { cursor:pointer; }
@@ -57,17 +57,24 @@
 .db-hotspots .db-hotspots__number {
 	width:2rem; height:2rem; flex:none; font-size:clamp(.875rem,.9em,1rem); border:0; box-shadow:none;
 }
-.db-hotspots .db-hotspots__key p { margin:0; padding:.25rem .25rem var(--db-key-gap); padding-inline-start:calc(2.25rem + var(--db-key-gap)); white-space:pre-line; }
+.db-hotspots .db-hotspots__key p { margin:0; padding:0 .5rem var(--db-key-gap); padding-inline-start:calc(2.5rem + var(--db-key-gap)); white-space:pre-line; }
 .db-hotspots .db-hotspots__notice {
 	position:absolute; overflow:hidden; clip-path:inset(50%); width:1px; height:1px; white-space:nowrap;
 }
-.db-hotspots :is(button.db-hotspots__pin,.db-hotspots__key summary):focus-visible {
+.db-hotspots button.db-hotspots__pin:focus-visible {
 	outline:3px solid #111; outline-offset:3px; box-shadow:0 0 0 7px white;
+}
+/* Keep keyboard focus clear of the divider and the expanded description. */
+@supports selector(:focus-visible) {
+	.db-hotspots .db-hotspots__key summary:focus { outline:none; box-shadow:none; }
+	.db-hotspots .db-hotspots__key summary:focus-visible strong {
+		outline:2px solid currentColor; outline-offset:3px; border-radius:.12em;
+	}
 }
 @media (forced-colors:active) {
 	.db-hotspots .db-hotspots__pin,.db-hotspots .db-hotspots__number { border:2px solid ButtonText; }
 	.db-hotspots .db-hotspots__pin[aria-expanded=true] { border:4px solid Highlight; }
-	.db-hotspots :is(button.db-hotspots__pin,.db-hotspots__key summary):focus-visible { outline-color:Highlight; }
+	.db-hotspots button.db-hotspots__pin:focus-visible, .db-hotspots .db-hotspots__key summary:focus-visible strong { outline-color:Highlight; }
 }
 /* Keep the key available as a fallback until the image and controls are ready. */
 .db-hotspots .db-hotspots__key[hidden],.db-hotspots .db-hotspots__tip[hidden] { display:none !important; }

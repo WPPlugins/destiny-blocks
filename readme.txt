@@ -4,17 +4,23 @@ Tags: gutenberg, ajax search, image hotspots, filterable list, responsive table
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Destiny Blocks for Gutenberg adds five free blocks for live search, image reveals, interactive hotspots, filterable lists and responsive tables.
+Destiny Blocks for Gutenberg adds Ajax Search, Image Reveal List, Image Hotspots, Filterable List and Responsive Table to WordPress for free.
 
 == Description ==
 
-**Destiny Blocks for Gutenberg** helps visitors explore your work, search your site and compare options on any screen. All five blocks are free and work in the WordPress block editor without a separate account or licence key.
+**Destiny Blocks for Gutenberg** gives visitors a way to search your site, explore your work and compare options. All five blocks are free. No account or licence key is required.
 
 The blocks inherit colours and typography from your theme. Use the editor to adjust individual blocks and preview your changes.
+
+= Ajax Search =
+
+After more than three years in Destiny Elements, Ajax Search is now a Gutenberg block.
+
+Show matching posts, pages or products as visitors type. Add search to a page, template part or navigation menu. Choose filters, suggestions, thumbnails and excerpts. With WooCommerce, you can also search by SKU and show prices.
 
 = Image Reveal List =
 
@@ -27,12 +33,6 @@ Add a description to make a row expandable, link the name to a page or add a sep
 Turn a map, floor plan or product photo into an interactive guide. Place a marker on the image, add a label and describe what visitors will find there. Fine-tune the position with the arrow keys or enter percentages.
 
 Choose **tooltips**, a **numbered accordion** or **both**. Visitors can explore the points with a mouse, keyboard or touchscreen.
-
-= Ajax Search =
-
-Show matching posts, pages or products as visitors type. Add search to a page, a template part or a Navigation block. Choose what to search, how to order results and how many matches to show.
-
-Add filters, suggestions, thumbnails, excerpts or a link to all results. With WooCommerce, you can also search by SKU and show product prices.
 
 = Filterable List =
 
@@ -95,14 +95,20 @@ The search form submits normally, the filterable list shows all groups and image
 
 == Screenshots ==
 
-1. Image Reveal List shows an artist photo on hover or keyboard focus, with a separate link to the profile.
-2. Image Hotspots pairs a festival map with a numbered accordion. The Boathouse is selected.
-3. Ajax Search suggests an artist and shows matching pages as the visitor types.
-4. Filterable List lets visitors browse the festival programme by day and open individual profiles.
-5. Responsive Table compares the price, days and nights included in three festival passes.
-6. On a phone, the same table lets visitors expand each pass to see the details.
+1. Ajax Search suggests “Studio Sundays” and shows matching projects with thumbnails as the visitor types.
+2. Image Reveal List previews a photo when a visitor hovers over a project or focuses it with the keyboard.
+3. On a phone, Image Reveal List shows thumbnails beside each title and opens more details on tap.
+4. Image Hotspots connects a festival map to a numbered accordion. The Boathouse is open.
+5. Filterable List groups projects by discipline and aligns years and locations in a narrow column.
+6. Responsive Table compares prices, days and nights for three festival passes.
+7. On a phone, visitors can expand a pass to see its price and what it includes.
 
 == Changelog ==
+
+= 1.0.1 =
+* Filterable List adapts to narrow columns with more compact filters and clearer group headings.
+* Image Reveal List keeps names, subtitles and descriptions together on small screens.
+* Keyboard focus highlights the label in Image Reveal List and Image Hotspots without covering the row dividers.
 
 = 1.0.0 =
 * First public release of Image Reveal List, Image Hotspots, Ajax Search, Filterable List and Responsive Table.

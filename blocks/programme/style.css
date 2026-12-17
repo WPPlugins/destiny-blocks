@@ -1,54 +1,95 @@
 .db-schedule {
 	container-type:inline-size;
 	overflow-wrap:anywhere;
-	--db-schedule-gap:var(--wp--style--block-gap,var(--wp--preset--spacing--50,1.5em));
+	--db-schedule-gap:clamp(1rem,var(--wp--style--block-gap,var(--wp--preset--spacing--50,1.5em)),2rem);
+	--db-schedule-inset:clamp(.5rem,2cqi,1rem);
 }
 .db-schedule [hidden] { display:none !important; }
 .db-schedule .db-filters {
 	display:flex;
 	flex-wrap:wrap;
-	gap:var(--wp--preset--spacing--20,.625em);
+	gap:.5rem;
 	margin-block-end:var(--db-schedule-gap);
 }
-/* Let the theme's WordPress button element style win over browser defaults. */
+/* Keep the theme's button styling for the active filter. */
 :where(.db-schedule .db-filters button) { font:inherit; }
 .db-schedule .db-filters button {
 	box-sizing:border-box;
 	min-height:44px;
 	max-width:100%;
+	margin:0;
+	padding:.55em 1em;
+	line-height:1.3;
+	font-weight:600;
 	white-space:normal;
 	overflow-wrap:anywhere;
 	cursor:pointer;
 }
-.db-schedule .db-filters button:is(:hover,[aria-pressed="true"]) { text-decoration:underline; text-underline-offset:.2em; }
-.db-schedule .db-filters button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px currentColor; }
+.db-schedule .db-filters :where(button[aria-pressed="false"]) {
+	background:transparent;
+	color:inherit;
+	box-shadow:inset 0 0 0 1px currentColor;
+	box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 36%,transparent);
+}
+.db-schedule .db-filters button:is([aria-pressed="true"],:hover) { text-decoration:underline; text-underline-offset:.2em; }
+.db-schedule .db-filters button:focus:not(:focus-visible) { outline:none; }
 .db-schedule .db-filters button:focus-visible {
-	outline:3px solid CanvasText;
-	outline-offset:3px;
-	box-shadow:0 0 0 7px Canvas;
+	outline:2px solid currentColor;
+	outline-offset:-5px;
+}
+@container (max-width:31rem) {
+	.db-schedule .db-filters button { flex:1 1 40%; padding-inline:.5em; }
 }
 .db-schedule .db-days {
 	display:grid;
-	grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));
+	grid-template-columns:minmax(0,1fr);
 	gap:var(--db-schedule-gap);
 }
-.db-schedule .db-day-title { padding:.45em .7em; margin:0; font-size:1.55em; border-block:2px solid; }
+/* A narrow content column should use the full row even on a large screen. */
+@container (min-width:55rem) {
+	.db-schedule .db-days { grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+}
+.db-schedule .db-day { container:db-group / inline-size; }
+.db-schedule .db-day-title {
+	padding:.6em var(--db-schedule-inset);
+	margin:0;
+	font-size:1.05em;
+	line-height:1.3;
+}
+:where(.db-schedule .db-day-title) { background:color-mix(in srgb,currentColor 7%,transparent); }
+:where(.db-schedule .db-day-title) strong { font-weight:700; }
 .db-schedule .db-days ul { margin:0; padding:0; list-style:none; }
 .db-schedule .db-days li {
 	display:flex;
 	flex-wrap:wrap;
-	justify-content:space-between;
-	align-items:center;
-	gap:.45em 1em;
+	align-items:baseline;
+	gap:.3em 1em;
 	margin:0;
-	border-block-end:1px solid currentColor;
-	padding-block:var(--wp--preset--spacing--40,1.25em);
+	padding:.85em var(--db-schedule-inset);
 }
-.db-schedule .db-event { width:100%; font-size:1.4em; line-height:1.2; }
-:where(.db-schedule .db-event a) { text-decoration:underline; text-underline-offset:.14em; }
+.db-schedule .db-days li + li {
+	border-block-start:1px solid currentColor;
+	border-color:color-mix(in srgb,currentColor 22%,transparent);
+}
+.db-schedule .db-event { width:100%; line-height:1.35; }
+.db-schedule .db-event a { text-decoration:underline; text-underline-offset:.16em; text-decoration-thickness:.06em; }
+.db-schedule .db-event a:hover { text-decoration-thickness:.11em; }
 .db-schedule.has-text-color:not(.has-link-color) .db-event a { color:inherit; }
-.db-schedule .db-event a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
-.db-schedule .db-when { font-variant-numeric:tabular-nums; font-weight:bold; }
-@container (min-width:42rem) {
-	.db-one .db-days li { display:grid; grid-template-columns:2fr 1fr 1fr; }
+.db-schedule .db-event a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.db-schedule .db-days li > span { font-size:.875em; line-height:1.45; }
+.db-schedule .db-when { font-variant-numeric:tabular-nums; font-weight:600; }
+.db-schedule .db-days li > span:empty { display:none; }
+@container db-group (min-width:26em) {
+	.db-schedule .db-days li {
+		display:grid;
+		grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);
+	}
+	.db-schedule .db-days .db-when { grid-column:2; }
+	.db-schedule .db-days li > span:last-child { grid-column:3; text-align:end; }
+	.db-schedule .db-event:has(+ :empty) { grid-column:span 2; }
+	.db-schedule .db-event:has(+ :empty + :empty) { grid-column:1 / -1; }
+}
+@media (forced-colors:active) {
+	.db-schedule .db-filters button { border:1px solid ButtonText; }
+	.db-schedule .db-filters button[aria-pressed="true"] { border:3px double Highlight; text-decoration:underline; }
 }
